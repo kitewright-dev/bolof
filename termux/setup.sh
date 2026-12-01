@@ -14,5 +14,9 @@ for t in qomerod qomero-wallet-cli qomero-wallet-rpc; do
   printf '#!/data/data/com.termux/files/usr/bin/bash\nexec proot-distro login ubuntu -- /root/qomero/%s "$@"\n' "$t" > $BIN/$t
   chmod +x $BIN/$t
 done
+mkdir -p $PREFIX/share/qomero
+curl -fsSL https://raw.githubusercontent.com/$REPO/main/termux/qomero-guard.py -o $PREFIX/share/qomero/qomero-guard.py
+printf '#!/data/data/com.termux/files/usr/bin/bash\nexec python $PREFIX/share/qomero/qomero-guard.py "$@"\n' > $BIN/qomero-guard
+chmod +x $BIN/qomero-guard
 echo "Done. Next: qomero-wallet-cli --testnet   (create a wallet, copy its address)"
-echo "Then:      python termux/qomero-guard.py --address <your co... address>"
+echo "Then:      qomero-guard --address <your co... address>"
