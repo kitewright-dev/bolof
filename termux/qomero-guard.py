@@ -39,10 +39,17 @@ try:
             print(f"temp={t}C bat={pct}% plugged={plugged} mining={mining} -> want={want}")
         try:
             if want and not mining:
-                mining = rpc("start_mining", {"miner_address": a.address, "threads_count": a.threads,
-                                              "do_background_mining": False, "ignore_battery": True}).get("status") == "OK"
+                r = rpc("start_mining", {"miner_address": a.address, "threads_count": a.threads,
+                                         "do_background_mining": False, "ignore_battery": True})
+                print("start_mining ->", r)
+                mining = r.get("status") == "OK"
             elif not want and mining:
-                rpc("stop_mining"); mining = False
+                rpc("stop_mining"); mining = False; print("stop_mining (paused)")
+            elif mining:
+                try:
+                    print("mining_status ->", {k: v for k, v in rpc("mining_status").items() if k in ("active", "speed", "threads_count", "address")})
+                except Exception as e:
+                    print("mining_status failed:", e)
         except Exception as e:
             print("rpc not ready yet:", e)
 finally:
