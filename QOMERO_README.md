@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/qomero-logo-256.png" alt="Qomero logo" width="200"></p>
+
 # Qomero (QMR)
 
 > Renamed from Bolof. `QMR` is a **placeholder ticker**, not final.

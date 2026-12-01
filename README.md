@@ -1,3 +1,9 @@
+<p align="center"><img src="assets/qomero-logo-256.png" alt="Qomero logo" width="200"></p>
+
+**Qomero** is an experimental CPU-mineable privacy coin forked from Monero. See [QOMERO_README.md](QOMERO_README.md) for the consensus rules and status. The text below is the upstream Monero README.
+
+---
+
 # Monero
 
 Copyright (c) 2014-2022 The Monero Project.  
