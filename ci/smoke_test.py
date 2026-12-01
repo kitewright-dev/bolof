@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""End-to-end smoke test of the Bolof consensus changes. Fails loudly (non-zero exit)."""
+"""End-to-end smoke test of the Qomero consensus changes. Fails loudly (non-zero exit)."""
 import json, os, shutil, subprocess, sys, time, urllib.request
 
 BIN = sys.argv[1] if len(sys.argv) > 1 else "build/bin"
-WORK = "/tmp/bolof-smoke"
+WORK = "/tmp/qomero-smoke"
 shutil.rmtree(WORK, ignore_errors=True); os.makedirs(WORK)
 procs = []
 
@@ -41,7 +41,7 @@ def check(cond, msg):
 
 try:
     # --- address prefixes on all three networks (offline wallets, no daemon needed)
-    for net, flag, port, want in (("mainnet", None, 29001, "bo"), ("testnet", "--testnet", 29002, "co"), ("stagenet", "--stagenet", 29003, "do")):
+    for net, flag, port, want in (("mainnet", None, 29001, "Qo"), ("testnet", "--testnet", 29002, "co"), ("stagenet", "--stagenet", 29003, "do")):
         os.makedirs(f"{WORK}/w-{net}")
         args = [f"{BIN}/monero-wallet-rpc", "--offline", "--disable-rpc-login", "--rpc-bind-port", str(port),
                 "--wallet-dir", f"{WORK}/w-{net}", "--log-level", "1"] + ([flag] if flag else [])
@@ -67,7 +67,7 @@ try:
         if h >= TARGET: break
         time.sleep(5)
     h = rpc(28081, "get_info")["height"]
-    check(h >= TARGET, f"mined real blocks with Bolof RandomX: height={h}")
+    check(h >= TARGET, f"mined real blocks with Qomero RandomX: height={h}")
     post(28081, "stop_mining", {})
 
     g = rpc(28081, "get_block_header_by_height", {"height": 0})["block_header"]

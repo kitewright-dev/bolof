@@ -45,15 +45,15 @@
 #define CURRENT_TRANSACTION_VERSION                     2
 #define CURRENT_BLOCK_MAJOR_VERSION                     1
 #define CURRENT_BLOCK_MINOR_VERSION                     0
-#define CRYPTONOTE_BLOCK_FUTURE_TIME_LIMIT              60*10  // bolof (was 60*60*2): LWMA needs a tight future-time limit
+#define CRYPTONOTE_BLOCK_FUTURE_TIME_LIMIT              60*10  // qomero (was 60*60*2): LWMA needs a tight future-time limit
 #define CRYPTONOTE_DEFAULT_TX_SPENDABLE_AGE             10
 
 #define BLOCKCHAIN_TIMESTAMP_CHECK_WINDOW               60
 
 // MONEY_SUPPLY - total number coins to be generated
-#define MONEY_SUPPLY                                    ((uint64_t)3000000000000000000ULL)  // bolof: 30000000 BLOF at 11 decimals
-#define EMISSION_SPEED_FACTOR_PER_MINUTE                (21)  // bolof (was 20)
-#define FINAL_SUBSIDY_PER_MINUTE                        ((uint64_t)10000000000)  // bolof (was 300000000000)
+#define MONEY_SUPPLY                                    ((uint64_t)3000000000000000000ULL)  // qomero: 30000000 QMR at 11 decimals
+#define EMISSION_SPEED_FACTOR_PER_MINUTE                (21)  // qomero (was 20)
+#define FINAL_SUBSIDY_PER_MINUTE                        ((uint64_t)10000000000)  // qomero (was 300000000000)
 
 #define CRYPTONOTE_REWARD_BLOCKS_WINDOW                 100
 #define CRYPTONOTE_BLOCK_GRANTED_FULL_REWARD_ZONE_V2    60000 //size of block (bytes) after which reward for block calculated using block size
@@ -62,29 +62,29 @@
 #define CRYPTONOTE_LONG_TERM_BLOCK_WEIGHT_WINDOW_SIZE   100000 // size in blocks of the long term block weight median window
 #define CRYPTONOTE_SHORT_TERM_BLOCK_WEIGHT_SURGE_FACTOR 50
 #define CRYPTONOTE_COINBASE_BLOB_RESERVED_SIZE          600
-#define CRYPTONOTE_DISPLAY_DECIMAL_POINT                11  // bolof (was 12)
+#define CRYPTONOTE_DISPLAY_DECIMAL_POINT                11  // qomero (was 12)
 // COIN - number of smallest units in one coin
-#define COIN                                            ((uint64_t)100000000000)  // bolof (was 1000000000000)
+#define COIN                                            ((uint64_t)100000000000)  // qomero (was 1000000000000)
 
-#define FEE_PER_KB_OLD                                  ((uint64_t)1000000000)  // bolof (was 10000000000)
-#define FEE_PER_KB                                      ((uint64_t)200000000)  // bolof (was 2000000000)
-#define FEE_PER_BYTE                                    ((uint64_t)30000)  // bolof (was 300000)
-#define DYNAMIC_FEE_PER_KB_BASE_FEE                     ((uint64_t)200000000)  // bolof (was 2000000000)
-#define DYNAMIC_FEE_PER_KB_BASE_BLOCK_REWARD            ((uint64_t)1000000000000)  // bolof (was 10000000000000)
+#define FEE_PER_KB_OLD                                  ((uint64_t)1000000000)  // qomero (was 10000000000)
+#define FEE_PER_KB                                      ((uint64_t)200000000)  // qomero (was 2000000000)
+#define FEE_PER_BYTE                                    ((uint64_t)30000)  // qomero (was 300000)
+#define DYNAMIC_FEE_PER_KB_BASE_FEE                     ((uint64_t)200000000)  // qomero (was 2000000000)
+#define DYNAMIC_FEE_PER_KB_BASE_BLOCK_REWARD            ((uint64_t)1000000000000)  // qomero (was 10000000000000)
 #define DYNAMIC_FEE_PER_KB_BASE_FEE_V5                  ((uint64_t)2000000000 * (uint64_t)CRYPTONOTE_BLOCK_GRANTED_FULL_REWARD_ZONE_V2 / CRYPTONOTE_BLOCK_GRANTED_FULL_REWARD_ZONE_V5)
 #define DYNAMIC_FEE_REFERENCE_TRANSACTION_WEIGHT         ((uint64_t)3000)
 
 #define ORPHANED_BLOCKS_MAX_COUNT                       100
 
 
-#define DIFFICULTY_TARGET_V2                            60  // bolof (was 120)
+#define DIFFICULTY_TARGET_V2                            60  // qomero (was 120)
 #define DIFFICULTY_TARGET_V1                            60  // seconds - before first fork
-#define DIFFICULTY_WINDOW                               61   // bolof: LWMA-1, N=60 solve-times needs 61 timestamps
-#define DIFFICULTY_LAG                                  0   // bolof: LWMA uses the newest blocks, no lag
-#define DIFFICULTY_CUT                                  0   // bolof: LWMA does not cut timestamps
+#define DIFFICULTY_WINDOW                               61   // qomero: LWMA-1, N=60 solve-times needs 61 timestamps
+#define DIFFICULTY_LAG                                  0   // qomero: LWMA uses the newest blocks, no lag
+#define DIFFICULTY_CUT                                  0   // qomero: LWMA does not cut timestamps
 #define DIFFICULTY_BLOCKS_COUNT                         DIFFICULTY_WINDOW + DIFFICULTY_LAG
-#define BOLOF_INITIAL_DIFFICULTY_MAINNET                300000  // ~5 kH/s * 60 s; used until enough blocks exist for LWMA
-#define BOLOF_INITIAL_DIFFICULTY_TESTNET                1000    // testnet/stagenet: easy to mine on CI
+#define QOMERO_INITIAL_DIFFICULTY_MAINNET                300000  // ~5 kH/s * 60 s; used until enough blocks exist for LWMA
+#define QOMERO_INITIAL_DIFFICULTY_TESTNET                1000    // testnet/stagenet: easy to mine on CI
 
 
 #define CRYPTONOTE_LOCKED_TX_ALLOWED_DELTA_SECONDS_V1   DIFFICULTY_TARGET_V1 * CRYPTONOTE_LOCKED_TX_ALLOWED_DELTA_BLOCKS
@@ -164,7 +164,7 @@
 
 #define RPC_IP_FAILS_BEFORE_BLOCK                       3
 
-#define CRYPTONOTE_NAME                         "bolof"
+#define CRYPTONOTE_NAME                         "qomero"
 #define CRYPTONOTE_BLOCKCHAINDATA_FILENAME      "data.mdb"
 #define CRYPTONOTE_BLOCKCHAINDATA_LOCK_FILENAME "lock.mdb"
 #define P2P_NET_DATA_FILENAME                   "p2pstate.bin"
@@ -226,13 +226,13 @@ namespace config
   uint64_t const DEFAULT_DUST_THRESHOLD = ((uint64_t)2000000000); // 2 * pow(10, 9)
   uint64_t const BASE_REWARD_CLAMP_THRESHOLD = ((uint64_t)100000000); // pow(10, 8)
 
-  uint64_t const CRYPTONOTE_PUBLIC_ADDRESS_BASE58_PREFIX = 592;
-  uint64_t const CRYPTONOTE_PUBLIC_INTEGRATED_ADDRESS_BASE58_PREFIX = 208;
-  uint64_t const CRYPTONOTE_PUBLIC_SUBADDRESS_BASE58_PREFIX = 14160;
+  uint64_t const CRYPTONOTE_PUBLIC_ADDRESS_BASE58_PREFIX = 8206;
+  uint64_t const CRYPTONOTE_PUBLIC_INTEGRATED_ADDRESS_BASE58_PREFIX = 4878;
+  uint64_t const CRYPTONOTE_PUBLIC_SUBADDRESS_BASE58_PREFIX = 2828;
   uint16_t const P2P_DEFAULT_PORT = 31560;
   uint16_t const RPC_DEFAULT_PORT = 31561;
   uint16_t const ZMQ_RPC_DEFAULT_PORT = 31562;
-  boost::uuids::uuid const NETWORK_ID = { { 0xb6, 0x8e, 0x38, 0x8a, 0x0d, 0x58, 0x5b, 0x1f, 0xb8, 0xcb, 0x0f, 0x73, 0xa4, 0xe5, 0x74, 0xe6 } }; // Bender's nightmare
+  boost::uuids::uuid const NETWORK_ID = { { 0x15, 0xb1, 0x7e, 0x25, 0x8e, 0xa9, 0xc9, 0x7d, 0x93, 0x2b, 0x1d, 0xd0, 0x31, 0x7a, 0x5f, 0x05 } }; // Bender's nightmare
   std::string const GENESIS_TX = "013c01ff0001b1af8389d12902beab7a2ea69b05f9aff902117149c38e8c3e84a87c0d29743edda106d2fb01852101b70e94cedc985b3d1499c743ece89d0d942421c84daf4c26098a249e64eb1cdf";
   uint32_t const GENESIS_NONCE = 10000;
 
@@ -273,7 +273,7 @@ namespace config
     uint16_t const P2P_DEFAULT_PORT = 32560;
     uint16_t const RPC_DEFAULT_PORT = 32561;
     uint16_t const ZMQ_RPC_DEFAULT_PORT = 32562;
-    boost::uuids::uuid const NETWORK_ID = { { 0xf8, 0xc6, 0x78, 0xca, 0x09, 0x5c, 0xdf, 0x93, 0xc8, 0xe7, 0x1d, 0x07, 0x50, 0x03, 0x3d, 0x86 } }; // Bender's daydream
+    boost::uuids::uuid const NETWORK_ID = { { 0x9f, 0x8c, 0x5f, 0x6f, 0xb2, 0x8e, 0x83, 0x12, 0x61, 0x73, 0x75, 0xbe, 0x9e, 0x28, 0x26, 0xe5 } }; // Bender's daydream
     std::string const GENESIS_TX = "013c01ff0001b1af8389d12902415ccc00fd67cfdf46859173f95f6fa235e2e5fb881fba750e10b1f62d7dc0a9210185ec904a22d4ea711b0af504e6fed01277be4ab622227fb4d591afe651e14280";
     uint32_t const GENESIS_NONCE = 10001;
   }
@@ -286,7 +286,7 @@ namespace config
     uint16_t const P2P_DEFAULT_PORT = 33560;
     uint16_t const RPC_DEFAULT_PORT = 33561;
     uint16_t const ZMQ_RPC_DEFAULT_PORT = 33562;
-    boost::uuids::uuid const NETWORK_ID = { { 0xaa, 0x80, 0xc2, 0xd3, 0xe9, 0xff, 0xf2, 0xbb, 0xba, 0x90, 0x90, 0xc9, 0x59, 0x6f, 0x84, 0x3e } }; // Bender's daydream
+    boost::uuids::uuid const NETWORK_ID = { { 0x21, 0x77, 0xa3, 0xd6, 0x0b, 0x2b, 0x2e, 0x92, 0x48, 0xa8, 0xb9, 0x5d, 0x67, 0xa5, 0x25, 0xff } }; // Bender's daydream
     std::string const GENESIS_TX = "013c01ff0001b1af8389d129022854240000ffab8b6fa155f61d48c6c4a3ee02e76d0a640bcee3e6280eda02462101a021c1d851eb8a459416d5df003e410b2a660407e013ef9a8ad72249bb455b8b";
     uint32_t const GENESIS_NONCE = 10002;
   }

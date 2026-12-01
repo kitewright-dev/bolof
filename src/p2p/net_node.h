@@ -302,7 +302,7 @@ namespace nodetool
     virtual void clear_used_stripe_peers();
 
   private:
-    const std::vector<std::string> m_seed_nodes_list = {}; // bolof: add own DNS seed hostnames here
+    const std::vector<std::string> m_seed_nodes_list = {}; // qomero: add own DNS seed hostnames here
 
     bool islimitup=false;
     bool islimitdown=false;

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Runs a Bolof testnet node on a phone and mines only while the phone is cool and charged enough.
+"""Runs a Qomero testnet node on a phone and mines only while the phone is cool and charged enough.
 Needs the Termux:API app + `pkg install termux-api`. Stdlib only."""
 import argparse, json, subprocess, sys, time, urllib.request
 
@@ -23,7 +23,7 @@ def rpc(path, payload=None):
                                  {"Content-Type": "application/json"})
     return json.load(urllib.request.urlopen(req, timeout=15))
 
-d = subprocess.Popen(["bolofd", "--testnet", "--non-interactive", "--rpc-bind-port", str(a.rpc_port), "--log-level", "0"])
+d = subprocess.Popen(["qomerod", "--testnet", "--non-interactive", "--rpc-bind-port", str(a.rpc_port), "--log-level", "0"])
 mining = False
 try:
     while d.poll() is None:

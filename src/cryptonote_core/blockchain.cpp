@@ -87,7 +87,7 @@ DISABLE_VS_WARNINGS(4267)
 #define MERROR_VER(x) MCERROR("verify", x)
 
 // used to overestimate the block reward when estimating a per kB to use
-#define BLOCK_REWARD_OVERESTIMATE (10 * 100000000000)  // bolof: 10 coins at 11 decimals
+#define BLOCK_REWARD_OVERESTIMATE (10 * 100000000000)  // qomero: 10 coins at 11 decimals
 
 //------------------------------------------------------------------
 Blockchain::Blockchain(tx_memory_pool& tx_pool) :
@@ -861,7 +861,7 @@ difficulty_type Blockchain::get_difficulty_for_next_block()
 
   LOG_PRINT_L3("Blockchain::" << __func__);
 
-  // bolof: the genesis block itself is validated at difficulty 1 (it is not mined)
+  // qomero: the genesis block itself is validated at difficulty 1 (it is not mined)
   if (!m_db->height())
     return 1;
 
@@ -928,7 +928,7 @@ difficulty_type Blockchain::get_difficulty_for_next_block()
     m_difficulties = difficulties;
   }
   size_t target = get_difficulty_target();
-  difficulty_type diff = next_difficulty(timestamps, difficulties, target, (m_nettype == MAINNET ? BOLOF_INITIAL_DIFFICULTY_MAINNET : BOLOF_INITIAL_DIFFICULTY_TESTNET));
+  difficulty_type diff = next_difficulty(timestamps, difficulties, target, (m_nettype == MAINNET ? QOMERO_INITIAL_DIFFICULTY_MAINNET : QOMERO_INITIAL_DIFFICULTY_TESTNET));
 
   CRITICAL_REGION_LOCAL1(m_difficulty_lock);
   m_difficulty_for_next_block_top_hash = top_hash;
@@ -984,7 +984,7 @@ size_t Blockchain::recalculate_difficulties(boost::optional<uint64_t> start_heig
   for (uint64_t height = start_height; height <= top_height; ++height)
   {
     size_t target = get_ideal_hard_fork_version(height) < 2 ? DIFFICULTY_TARGET_V1 : DIFFICULTY_TARGET_V2;
-    difficulty_type recalculated_diff = next_difficulty(timestamps, difficulties, target, (m_nettype == MAINNET ? BOLOF_INITIAL_DIFFICULTY_MAINNET : BOLOF_INITIAL_DIFFICULTY_TESTNET));
+    difficulty_type recalculated_diff = next_difficulty(timestamps, difficulties, target, (m_nettype == MAINNET ? QOMERO_INITIAL_DIFFICULTY_MAINNET : QOMERO_INITIAL_DIFFICULTY_TESTNET));
 
     boost::multiprecision::uint256_t recalculated_cum_diff_256 = boost::multiprecision::uint256_t(recalculated_diff) + last_cum_diff;
     CHECK_AND_ASSERT_THROW_MES(recalculated_cum_diff_256 <= std::numeric_limits<difficulty_type>::max(), "Difficulty overflow!");
@@ -1289,7 +1289,7 @@ difficulty_type Blockchain::get_next_difficulty_for_alternative_chain(const std:
   size_t target = get_ideal_hard_fork_version(bei.height) < 2 ? DIFFICULTY_TARGET_V1 : DIFFICULTY_TARGET_V2;
 
   // calculate the difficulty target for the block and return it
-  return next_difficulty(timestamps, cumulative_difficulties, target, (m_nettype == MAINNET ? BOLOF_INITIAL_DIFFICULTY_MAINNET : BOLOF_INITIAL_DIFFICULTY_TESTNET));
+  return next_difficulty(timestamps, cumulative_difficulties, target, (m_nettype == MAINNET ? QOMERO_INITIAL_DIFFICULTY_MAINNET : QOMERO_INITIAL_DIFFICULTY_TESTNET));
 }
 //------------------------------------------------------------------
 // This function does a sanity check on basic things that all miner

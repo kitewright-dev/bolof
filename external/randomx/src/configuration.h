@@ -38,7 +38,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #define RANDOMX_ARGON_LANES        1
 
 //Argon2d salt
-#define RANDOMX_ARGON_SALT         "BolofRX\x01"  // bolof: own proof-of-work domain (stock RandomX/Monero hardware & pools cannot mine BLOF)
+#define RANDOMX_ARGON_SALT         "QomeroRX\x01"  // qomero: own proof-of-work domain (stock RandomX/Monero hardware & pools cannot mine QMR)
 
 //Number of random Cache accesses per Dataset item. Minimum is 2.
 #define RANDOMX_CACHE_ACCESSES     8

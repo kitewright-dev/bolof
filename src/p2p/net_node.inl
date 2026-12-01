@@ -731,7 +731,7 @@ namespace nodetool
   std::set<std::string> node_server<t_payload_net_handler>::get_ip_seed_nodes() const
   {
     std::set<std::string> full_addrs;
-    // bolof: inherited Monero seed IPs removed. Put your own seed nodes here, e.g.
+    // qomero: inherited Monero seed IPs removed. Put your own seed nodes here, e.g.
     //   mainnet  full_addrs.insert("203.0.113.10:31560");
     //   testnet  full_addrs.insert("203.0.113.10:32560");
     //   stagenet full_addrs.insert("203.0.113.10:33560");

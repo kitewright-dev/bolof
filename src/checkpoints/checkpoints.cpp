@@ -182,7 +182,7 @@ namespace cryptonote
 
   bool checkpoints::init_default_checkpoints(network_type nettype)
   {
-    // bolof: no hard-coded checkpoints (all inherited Monero checkpoints removed).
+    // qomero: no hard-coded checkpoints (all inherited Monero checkpoints removed).
     // Add `ADD_CHECKPOINT2(height, "hash", "0xcumulative_difficulty");` here after launch.
     return true;
   }
@@ -225,7 +225,7 @@ namespace cryptonote
 
   bool checkpoints::load_checkpoints_from_dns(network_type nettype)
   {
-    // bolof: Monero's moneropulse DNS checkpoints are for the Monero chain; never query them.
+    // qomero: Monero's moneropulse DNS checkpoints are for the Monero chain; never query them.
     return true;
     std::vector<std::string> records;
 

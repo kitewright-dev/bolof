@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Bolof genesis tx hex. Output key + tx pubkey are 'nothing-up-my-sleeve' points:
+"""Build Qomero genesis tx hex. Output key + tx pubkey are 'nothing-up-my-sleeve' points:
 8 * decompress(sha256(label||counter)) -> prime-order subgroup point, nobody knows its discrete log
 => the genesis block reward is provably unspendable (burned), no hidden premine."""
 import hashlib, sys
@@ -38,13 +38,13 @@ def varint(n):
     while n>=0x80: o.append((n&0x7f)|0x80); n>>=7
     o.append(n); return bytes(o)
 def genesis_hex(net, amount, launch_tag):
-    key=point(f"bolof/genesis/{net}/{launch_tag}/output")
-    pub=point(f"bolof/genesis/{net}/{launch_tag}/txpubkey")
+    key=point(f"qomero/genesis/{net}/{launch_tag}/output")
+    pub=point(f"qomero/genesis/{net}/{launch_tag}/txpubkey")
     tx=bytes([1])+varint(60)+bytes([1,0xff])+varint(0)+bytes([1])+varint(amount)+bytes([2])+key+bytes([0x21,0x01])+pub
     return tx.hex()
 if __name__=="__main__":
     supply=30_000_000*10**11
     amount=supply>>21
     tag=sys.argv[1] if len(sys.argv)>1 else "launch-0"
-    print("amount (atomic units) =",amount,"=",amount/1e11,"BLOF")
+    print("amount (atomic units) =",amount,"=",amount/1e11,"QMR")
     for n in("mainnet","testnet","stagenet"): print(n, genesis_hex(n,amount,tag))

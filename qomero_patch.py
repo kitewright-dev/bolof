@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """
-Bolof (BLOF) - consensus-parameter patcher for a Monero v0.18.x source tree.
+Qomero (QMR) - consensus-parameter patcher for a Monero v0.18.x source tree.
 
-Usage:   python3 bolof_patch.py /path/to/monero [--dry-run] [--no-scan]
+Usage:   python3 qomero_patch.py /path/to/monero [--dry-run] [--no-scan]
 Run it on a CLEAN git checkout, then review `git diff` before building.
 
 What it changes (src/cryptonote_config.h only):
-  * coin name / data dir          -> "bolof"
+  * coin name / data dir          -> "qomero"
   * decimals 12 -> 11, every amount macro scaled by 1/10 (needed because
     30,000,000 coins x 10^12 would overflow uint64)
-  * MONEY_SUPPLY                  -> 30,000,000 BLOF
+  * MONEY_SUPPLY                  -> 30,000,000 QMR
   * emission shift                -> 21  (half of supply in ~2.77 years)
-  * tail emission                 -> 0.1 BLOF per minute
+  * tail emission                 -> 0.1 QMR per minute
   * block time                    -> 60 s
   * per network (main/test/stage) -> address prefixes, ports, NETWORK_ID
 
@@ -32,14 +32,14 @@ DEC = 11
 SUPPLY_COINS = 30_000_000
 MONEY_SUPPLY = SUPPLY_COINS * 10 ** DEC
 EMISSION_FACTOR = 21
-TAIL_PER_MIN = 10 ** 10          # 0.1 BLOF per minute
+TAIL_PER_MIN = 10 ** 10          # 0.1 QMR per minute
 TARGET_SECONDS = 60
 assert MONEY_SUPPLY < 2 ** 64
 
 # Address tags were chosen so the first two characters are fixed:
-#   mainnet "bo"/"bn"/"bs", testnet "co"/"cp"/"cs", stagenet "do"/"dp"/"ds"
+#   mainnet "Qo"/"Qn"/"QS", testnet "co"/"cp"/"cs", stagenet "do"/"dp"/"ds"
 NETS = {
-    "mainnet":  dict(std=592, integ=208,  sub=14160, p2p=31560, rpc=31561, zmq=31562, want=("bo", "bn", "bs")),
+    "mainnet":  dict(std=8206, integ=4878, sub=2828, p2p=31560, rpc=31561, zmq=31562, want=("Qo", "Qn", "QS")),
     "testnet":  dict(std=214, integ=3286, sub=13398, p2p=32560, rpc=32561, zmq=32562, want=("co", "cp", "cs")),
     "stagenet": dict(std=220, integ=2652, sub=12764, p2p=33560, rpc=33561, zmq=33562, want=("do", "dp", "ds")),
 }
@@ -82,7 +82,7 @@ def prefix_chars(tag):
 
 
 def network_id(net):
-    return hashlib.sha256(f"bolof/{net}/1".encode()).digest()[:16]
+    return hashlib.sha256(f"qomero/{net}/1".encode()).digest()[:16]
 
 
 # ---------------------------------------------------------------- patch helpers
@@ -113,7 +113,7 @@ def edit_define(text, name, fn, required=True):
     new = fn(old)
 
     def repl(m):
-        return f"{m.group(1)}{new}{m.group(3)}  // bolof (was {old})"
+        return f"{m.group(1)}{new}{m.group(3)}  // qomero (was {old})"
 
     changes.append(f"{name}: {old} -> {new}")
     return pat.sub(repl, text, count=1)
@@ -157,8 +157,8 @@ def patch_net(sec, net, cfg):
 
 
 def patch_header(text):
-    if re.search(r'#define\s+CRYPTONOTE_NAME\s+"bolof"', text):
-        raise PatchError("header already patched (CRYPTONOTE_NAME is bolof); refusing to scale amounts twice")
+    if re.search(r'#define\s+CRYPTONOTE_NAME\s+"qomero"', text):
+        raise PatchError("header already patched (CRYPTONOTE_NAME is qomero); refusing to scale amounts twice")
     # global macros
     text = edit_define(text, "CRYPTONOTE_DISPLAY_DECIMAL_POINT", lambda n: DEC)
     text = edit_define(text, "COIN", scale_down(10))
@@ -169,11 +169,11 @@ def patch_header(text):
                  "DYNAMIC_FEE_PER_KB_BASE_BLOCK_REWARD", "DEFAULT_DUST_THRESHOLD",
                  "BASE_REWARD_CLAMP_THRESHOLD"):
         text = edit_define(text, name, scale_down(10), required=False)
-    text = sub_once(text, r'(#define\s+CRYPTONOTE_NAME\s+)"[^"]*"', r'\1"bolof"', "CRYPTONOTE_NAME -> bolof")
+    text = sub_once(text, r'(#define\s+CRYPTONOTE_NAME\s+)"[^"]*"', r'\1"qomero"', "CRYPTONOTE_NAME -> qomero")
     text = sub_once(
         text,
         r"^(\s*#define\s+MONEY_SUPPLY\s+)[^\n]*$",
-        lambda m: f"{m.group(1)}((uint64_t){MONEY_SUPPLY}ULL)  // bolof: {SUPPLY_COINS} BLOF at {DEC} decimals",
+        lambda m: f"{m.group(1)}((uint64_t){MONEY_SUPPLY}ULL)  // qomero: {SUPPLY_COINS} QMR at {DEC} decimals",
         "MONEY_SUPPLY",
         flags=re.M,
     )
@@ -214,10 +214,10 @@ def verify(text):
         got = (prefix_chars(cfg["std"]), prefix_chars(cfg["integ"]), prefix_chars(cfg["sub"]))
         assert got == cfg["want"], (net, got)
     print("VERIFY OK")
-    print(f"  first block reward : {first / 10**DEC:.8f} BLOF")
+    print(f"  first block reward : {first / 10**DEC:.8f} QMR")
     print(f"  half emitted after : {half / bpy:.2f} years")
-    print(f"  tail starts        : block {h} (~{h / bpy:.1f} years), {gen / 10**DEC:,.2f} BLOF mined by then")
-    print(f"  tail reward        : {tail / 10**DEC} BLOF per block")
+    print(f"  tail starts        : block {h} (~{h / bpy:.1f} years), {gen / 10**DEC:,.2f} QMR mined by then")
+    print(f"  tail reward        : {tail / 10**DEC} QMR per block")
     for net, cfg in NETS.items():
         print(f"  {net:8s} addresses start: {cfg['want'][0]} (standard), {cfg['want'][1]} (integrated), {cfg['want'][2]} (sub)")
 

@@ -200,7 +200,7 @@ namespace cryptonote {
       return check_hash_128(hash, difficulty);
   }
 
-  // Bolof: LWMA-1 (linearly weighted moving average, zawy12) replaces Monero's
+  // Qomero: LWMA-1 (linearly weighted moving average, zawy12) replaces Monero's
   // cut-window average. timestamps/cumulative_difficulties are ordered oldest->newest
   // and are the newest DIFFICULTY_WINDOW (=61, i.e. N=60 solve-times) blocks.
   difficulty_type next_difficulty(std::vector<uint64_t> timestamps, std::vector<difficulty_type> cumulative_difficulties, size_t target_seconds, uint64_t initial_difficulty) {

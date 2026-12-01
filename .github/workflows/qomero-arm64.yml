@@ -1,4 +1,4 @@
-name: bolof-arm64-build
+name: qomero-arm64-build
 # Native aarch64 build (generic armv8-a so it runs on any phone) + the same smoke test as x86_64,
 # then published as a rolling pre-release "arm64-latest" so a phone can just wget it.
 on:
@@ -38,24 +38,24 @@ jobs:
         run: python3 ci/smoke_test.py build/bin 2>&1 | tee /tmp/smoke.log
       - name: Package (bundle the shared libs so it runs inside Termux proot Ubuntu 24.04)
         run: |
-          mkdir -p dist/bolof && cd dist/bolof
-          cp ../../build/bin/monerod bolofd
-          cp ../../build/bin/monero-wallet-cli bolof-wallet-cli
-          cp ../../build/bin/monero-wallet-rpc bolof-wallet-rpc
-          cd .. && tar czf bolof-linux-aarch64.tar.gz bolof
-          sha256sum bolof-linux-aarch64.tar.gz | tee bolof-linux-aarch64.tar.gz.sha256
+          mkdir -p dist/qomero && cd dist/qomero
+          cp ../../build/bin/monerod qomerod
+          cp ../../build/bin/monero-wallet-cli qomero-wallet-cli
+          cp ../../build/bin/monero-wallet-rpc qomero-wallet-rpc
+          cd .. && tar czf qomero-linux-aarch64.tar.gz qomero
+          sha256sum qomero-linux-aarch64.tar.gz | tee qomero-linux-aarch64.tar.gz.sha256
       - uses: actions/upload-artifact@v4
         with:
-          name: bolof-linux-aarch64
-          path: dist/bolof-linux-aarch64.tar.gz*
+          name: qomero-linux-aarch64
+          path: dist/qomero-linux-aarch64.tar.gz*
       - name: Publish rolling pre-release arm64-latest
         if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release delete arm64-latest --cleanup-tag -y || true
-          gh release create arm64-latest dist/bolof-linux-aarch64.tar.gz dist/bolof-linux-aarch64.tar.gz.sha256 \
-            --prerelease --target ${{ github.sha }} --title "Bolof aarch64 dev build (${GITHUB_SHA::7})" \
+          gh release create arm64-latest dist/qomero-linux-aarch64.tar.gz dist/qomero-linux-aarch64.tar.gz.sha256 \
+            --prerelease --target ${{ github.sha }} --title "Qomero aarch64 dev build (${GITHUB_SHA::7})" \
             --notes "Testnet/dev build for ARM64 (runs in Termux via proot-distro Ubuntu 24.04). Built and smoke-tested by CI at ${{ github.sha }}. NOT a mainnet launch build."
       - name: Publish logs to branch ci-logs-arm64
         if: always()

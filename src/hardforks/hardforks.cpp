@@ -32,7 +32,7 @@
 #define MONERO_DEFAULT_LOG_CATEGORY "blockchain.hardforks"
 
 const hardfork_t mainnet_hard_forks[] = {
-  // bolof: genesis block is version 1 (needed to validate the exact-reward genesis tx),
+  // qomero: genesis block is version 1 (needed to validate the exact-reward genesis tx),
   // every following block uses the current protocol (RandomX, RingCT, bulletproofs+, view tags).
   { 1, 0, 0, 1 },
   { 16, 1, 0, 1798761600 },
@@ -41,7 +41,7 @@ const size_t num_mainnet_hard_forks = sizeof(mainnet_hard_forks) / sizeof(mainne
 const uint64_t mainnet_hard_fork_version_1_till = 0;
 
 const hardfork_t testnet_hard_forks[] = {
-  // bolof: genesis block is version 1 (needed to validate the exact-reward genesis tx),
+  // qomero: genesis block is version 1 (needed to validate the exact-reward genesis tx),
   // every following block uses the current protocol (RandomX, RingCT, bulletproofs+, view tags).
   { 1, 0, 0, 1 },
   { 16, 1, 0, 1798761600 },
@@ -50,7 +50,7 @@ const size_t num_testnet_hard_forks = sizeof(testnet_hard_forks) / sizeof(testne
 const uint64_t testnet_hard_fork_version_1_till = 0;
 
 const hardfork_t stagenet_hard_forks[] = {
-  // bolof: genesis block is version 1 (needed to validate the exact-reward genesis tx),
+  // qomero: genesis block is version 1 (needed to validate the exact-reward genesis tx),
   // every following block uses the current protocol (RandomX, RingCT, bulletproofs+, view tags).
   { 1, 0, 0, 1 },
   { 16, 1, 0, 1798761600 },

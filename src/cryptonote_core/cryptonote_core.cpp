@@ -169,7 +169,7 @@ namespace cryptonote
   };
   static const command_line::arg_descriptor<std::string> arg_check_updates = {
     "check-updates"
-  , "Check for new versions: [disabled|notify|download|update] (bolof: update checks are disabled)"
+  , "Check for new versions: [disabled|notify|download|update] (qomero: update checks are disabled)"
   , "disabled"
   };
   static const command_line::arg_descriptor<bool> arg_fluffy_blocks  = {

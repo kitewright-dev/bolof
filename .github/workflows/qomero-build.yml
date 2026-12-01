@@ -1,4 +1,4 @@
-name: bolof-build-and-smoke-test
+name: qomero-build-and-smoke-test
 on:
   push:
   workflow_dispatch:
@@ -35,26 +35,26 @@ jobs:
       - name: Package binaries
         run: |
           mkdir -p dist && cd dist
-          cp ../build/bin/monerod bolofd
-          cp ../build/bin/monero-wallet-cli bolof-wallet-cli
-          cp ../build/bin/monero-wallet-rpc bolof-wallet-rpc
-          tar czf bolof-linux-x86_64.tar.gz bolofd bolof-wallet-cli bolof-wallet-rpc
+          cp ../build/bin/monerod qomerod
+          cp ../build/bin/monero-wallet-cli qomero-wallet-cli
+          cp ../build/bin/monero-wallet-rpc qomero-wallet-rpc
+          tar czf qomero-linux-x86_64.tar.gz qomerod qomero-wallet-cli qomero-wallet-rpc
       - uses: actions/upload-artifact@v4
         with:
-          name: bolof-linux-x86_64
-          path: dist/bolof-linux-x86_64.tar.gz
+          name: qomero-linux-x86_64
+          path: dist/qomero-linux-x86_64.tar.gz
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: smoke-logs
-          path: /tmp/bolof-smoke/*.log
+          path: /tmp/qomero-smoke/*.log
       - name: Publish logs to branch ci-logs (so they can be read without artifact download)
         if: always()
         run: |
           mkdir -p /tmp/pub && cd /tmp/pub
           { echo "run ${{ github.run_id }} commit ${{ github.sha }}"; echo "== build.log (errors + last 150 lines)"; grep -nE "error|Error|CMake Error|fatal" /tmp/build.log | head -60; tail -150 /tmp/build.log; } > build-tail.log 2>&1 || true
           { echo "== smoke.log"; tail -120 /tmp/smoke.log; } > smoke-tail.log 2>&1 || true
-          for f in /tmp/bolof-smoke/daemon.log /tmp/bolof-smoke/wallet-testnet.log; do [ -f $f ] && { echo "== $f"; tail -80 $f; } >> smoke-tail.log; done
+          for f in /tmp/qomero-smoke/daemon.log /tmp/qomero-smoke/wallet-testnet.log; do [ -f $f ] && { echo "== $f"; tail -80 $f; } >> smoke-tail.log; done
           git init -q . && git checkout -q -b ci-logs
           git config user.name ci && git config user.email ci@users.noreply.github.com
           git add -A && git commit -q -m "logs for run ${{ github.run_id }}"
