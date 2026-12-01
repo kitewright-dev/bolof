@@ -24,7 +24,7 @@ done
 
 URL=https://github.com/$REPO/releases/download/arm64-latest
 pd bash -c "cd /root && rm -rf qomero && curl -fL -o b.tgz $URL/qomero-linux-aarch64.tar.gz && \
-  curl -fL -o b.sha $URL/qomero-linux-aarch64.tar.gz.sha256 && sha256sum -c b.sha && tar xzf b.tgz && rm b.tgz b.sha"
+  curl -fL -o b.sha $URL/qomero-linux-aarch64.tar.gz.sha256 && echo \"\$(cut -d' ' -f1 b.sha)  b.tgz\" | sha256sum -c - && tar xzf b.tgz && rm b.tgz b.sha"
 
 echo "Checking shared libraries..."
 MISSING=$(pd bash -c "ldd /root/qomero/qomerod | grep 'not found' || true")
