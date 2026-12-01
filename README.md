@@ -92,7 +92,7 @@ CI builds and smoke-tests a native ARM64 binary. The setup script installs an Ub
 1. Install **Termux** and **Termux:API** from F-Droid.
 2. Run:
    ```
-   pkg install -y curl && curl -fsSL https://raw.githubusercontent.com/kitewright-dev/qomero/main/termux/setup.sh | bash
+   pkg install -y curl && curl -fsSLo qomero-setup.sh https://raw.githubusercontent.com/kitewright-dev/qomero/main/termux/setup.sh && bash qomero-setup.sh
    ```
 3. Create a testnet wallet and note its address:
    ```
