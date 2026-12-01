@@ -39,6 +39,9 @@ namespace tools
 {
   bool check_updates(const std::string &software, const std::string &buildtag, std::string &version, std::string &hash)
   {
+    // bolof: Monero's update DNS records describe Monero releases, never ours.
+    return false;
+
     std::vector<std::string> records;
     bool found = false;
 

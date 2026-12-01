@@ -45,7 +45,7 @@
 #define CURRENT_TRANSACTION_VERSION                     2
 #define CURRENT_BLOCK_MAJOR_VERSION                     1
 #define CURRENT_BLOCK_MINOR_VERSION                     0
-#define CRYPTONOTE_BLOCK_FUTURE_TIME_LIMIT              60*60*2
+#define CRYPTONOTE_BLOCK_FUTURE_TIME_LIMIT              60*10  // bolof (was 60*60*2): LWMA needs a tight future-time limit
 #define CRYPTONOTE_DEFAULT_TX_SPENDABLE_AGE             10
 
 #define BLOCKCHAIN_TIMESTAMP_CHECK_WINDOW               60
@@ -79,10 +79,12 @@
 
 #define DIFFICULTY_TARGET_V2                            60  // bolof (was 120)
 #define DIFFICULTY_TARGET_V1                            60  // seconds - before first fork
-#define DIFFICULTY_WINDOW                               720 // blocks
-#define DIFFICULTY_LAG                                  15  // !!!
-#define DIFFICULTY_CUT                                  60  // timestamps to cut after sorting
+#define DIFFICULTY_WINDOW                               61   // bolof: LWMA-1, N=60 solve-times needs 61 timestamps
+#define DIFFICULTY_LAG                                  0   // bolof: LWMA uses the newest blocks, no lag
+#define DIFFICULTY_CUT                                  0   // bolof: LWMA does not cut timestamps
 #define DIFFICULTY_BLOCKS_COUNT                         DIFFICULTY_WINDOW + DIFFICULTY_LAG
+#define BOLOF_INITIAL_DIFFICULTY_MAINNET                300000  // ~5 kH/s * 60 s; used until enough blocks exist for LWMA
+#define BOLOF_INITIAL_DIFFICULTY_TESTNET                1000    // testnet/stagenet: easy to mine on CI
 
 
 #define CRYPTONOTE_LOCKED_TX_ALLOWED_DELTA_SECONDS_V1   DIFFICULTY_TARGET_V1 * CRYPTONOTE_LOCKED_TX_ALLOWED_DELTA_BLOCKS
@@ -231,7 +233,7 @@ namespace config
   uint16_t const RPC_DEFAULT_PORT = 31561;
   uint16_t const ZMQ_RPC_DEFAULT_PORT = 31562;
   boost::uuids::uuid const NETWORK_ID = { { 0xb6, 0x8e, 0x38, 0x8a, 0x0d, 0x58, 0x5b, 0x1f, 0xb8, 0xcb, 0x0f, 0x73, 0xa4, 0xe5, 0x74, 0xe6 } }; // Bender's nightmare
-  std::string const GENESIS_TX = "013c01ff0001ffffffffffff03029b2e4c0281c0b02e7c53291a94d1d0cbff8883f8024f5142ee494ffbbd08807121017767aafcde9be00dcfd098715ebcf7f410daebc582fda69d24a28e9d0bc890d1";
+  std::string const GENESIS_TX = "013c01ff0001b1af8389d12902beab7a2ea69b05f9aff902117149c38e8c3e84a87c0d29743edda106d2fb01852101b70e94cedc985b3d1499c743ece89d0d942421c84daf4c26098a249e64eb1cdf";
   uint32_t const GENESIS_NONCE = 10000;
 
   // Hash domain separators
@@ -272,7 +274,7 @@ namespace config
     uint16_t const RPC_DEFAULT_PORT = 32561;
     uint16_t const ZMQ_RPC_DEFAULT_PORT = 32562;
     boost::uuids::uuid const NETWORK_ID = { { 0xf8, 0xc6, 0x78, 0xca, 0x09, 0x5c, 0xdf, 0x93, 0xc8, 0xe7, 0x1d, 0x07, 0x50, 0x03, 0x3d, 0x86 } }; // Bender's daydream
-    std::string const GENESIS_TX = "013c01ff0001ffffffffffff03029b2e4c0281c0b02e7c53291a94d1d0cbff8883f8024f5142ee494ffbbd08807121017767aafcde9be00dcfd098715ebcf7f410daebc582fda69d24a28e9d0bc890d1";
+    std::string const GENESIS_TX = "013c01ff0001b1af8389d12902415ccc00fd67cfdf46859173f95f6fa235e2e5fb881fba750e10b1f62d7dc0a9210185ec904a22d4ea711b0af504e6fed01277be4ab622227fb4d591afe651e14280";
     uint32_t const GENESIS_NONCE = 10001;
   }
 
@@ -285,7 +287,7 @@ namespace config
     uint16_t const RPC_DEFAULT_PORT = 33561;
     uint16_t const ZMQ_RPC_DEFAULT_PORT = 33562;
     boost::uuids::uuid const NETWORK_ID = { { 0xaa, 0x80, 0xc2, 0xd3, 0xe9, 0xff, 0xf2, 0xbb, 0xba, 0x90, 0x90, 0xc9, 0x59, 0x6f, 0x84, 0x3e } }; // Bender's daydream
-    std::string const GENESIS_TX = "013c01ff0001ffffffffffff0302df5d56da0c7d643ddd1ce61901c7bdc5fb1738bfe39fbe69c28a3a7032729c0f2101168d0c4ca86fb55a4cf6a36d31431be1c53a3bd7411bb24e8832410289fa6f3b";
+    std::string const GENESIS_TX = "013c01ff0001b1af8389d129022854240000ffab8b6fa155f61d48c6c4a3ee02e76d0a640bcee3e6280eda02462101a021c1d851eb8a459416d5df003e410b2a660407e013ef9a8ad72249bb455b8b";
     uint32_t const GENESIS_NONCE = 10002;
   }
 }

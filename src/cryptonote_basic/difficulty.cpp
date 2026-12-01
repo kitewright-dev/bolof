@@ -200,42 +200,54 @@ namespace cryptonote {
       return check_hash_128(hash, difficulty);
   }
 
-  difficulty_type next_difficulty(std::vector<uint64_t> timestamps, std::vector<difficulty_type> cumulative_difficulties, size_t target_seconds) {
-    //cutoff DIFFICULTY_LAG
-    if(timestamps.size() > DIFFICULTY_WINDOW)
+  // Bolof: LWMA-1 (linearly weighted moving average, zawy12) replaces Monero's
+  // cut-window average. timestamps/cumulative_difficulties are ordered oldest->newest
+  // and are the newest DIFFICULTY_WINDOW (=61, i.e. N=60 solve-times) blocks.
+  difficulty_type next_difficulty(std::vector<uint64_t> timestamps, std::vector<difficulty_type> cumulative_difficulties, size_t target_seconds, uint64_t initial_difficulty) {
+    using boost::multiprecision::uint256_t;
+    const size_t length_all = timestamps.size();
+    assert(length_all == cumulative_difficulties.size());
+    if (length_all > DIFFICULTY_WINDOW)
     {
-      timestamps.resize(DIFFICULTY_WINDOW);
-      cumulative_difficulties.resize(DIFFICULTY_WINDOW);
+      timestamps.erase(timestamps.begin(), timestamps.begin() + (length_all - DIFFICULTY_WINDOW));
+      cumulative_difficulties.erase(cumulative_difficulties.begin(), cumulative_difficulties.begin() + (length_all - DIFFICULTY_WINDOW));
     }
+    const size_t length = timestamps.size();
+    const size_t MIN_SOLVETIMES = 5;           // below this: fixed start difficulty
+    if (length < MIN_SOLVETIMES + 1)
+      return initial_difficulty ? initial_difficulty : 1;
 
+    const uint64_t T = target_seconds;
+    const size_t N = length - 1;               // N <= DIFFICULTY_WINDOW - 1 = 60
+    uint64_t L = 0;                            // sum of i * solvetime_i
+    uint64_t sum_3 = 0;                        // last three solve-times
+    uint64_t previous_timestamp = timestamps[0];
+    for (size_t i = 1; i <= N; ++i)
+    {
+      uint64_t this_timestamp = (timestamps[i] > previous_timestamp) ? timestamps[i] : previous_timestamp + 1;
+      uint64_t ST = std::min<uint64_t>(6 * T, this_timestamp - previous_timestamp);
+      previous_timestamp = this_timestamp;
+      L += ST * i;
+      if (i + 3 > N) sum_3 += ST;
+    }
+    if (L == 0) L = 1;
 
-    size_t length = timestamps.size();
-    assert(length == cumulative_difficulties.size());
-    if (length <= 1) {
-      return 1;
+    difficulty_type total_work = cumulative_difficulties[N] - cumulative_difficulties[0];
+    difficulty_type prev_D = cumulative_difficulties[N] - cumulative_difficulties[N - 1];
+    // next_D = avg_D * T * N*(N+1)/2 / L, times 0.99 to offset the Poisson skew of solve-times
+    uint256_t num = uint256_t(total_work) * T * N * (N + 1) * 99;
+    uint256_t den = uint256_t(N) * 200 * L;
+    uint256_t res = num / den;
+    uint256_t floor_D = (uint256_t(prev_D) * 67) / 100;      // limit decrease per block
+    if (res < floor_D) res = floor_D;
+    if (sum_3 < (8 * T) / 10)                                // last 3 blocks too fast: >= +8%
+    {
+      uint256_t up = (uint256_t(prev_D) * 108) / 100;
+      if (res < up) res = up;
     }
-    static_assert(DIFFICULTY_WINDOW >= 2, "Window is too small");
-    assert(length <= DIFFICULTY_WINDOW);
-    sort(timestamps.begin(), timestamps.end());
-    size_t cut_begin, cut_end;
-    static_assert(2 * DIFFICULTY_CUT <= DIFFICULTY_WINDOW - 2, "Cut length is too large");
-    if (length <= DIFFICULTY_WINDOW - 2 * DIFFICULTY_CUT) {
-      cut_begin = 0;
-      cut_end = length;
-    } else {
-      cut_begin = (length - (DIFFICULTY_WINDOW - 2 * DIFFICULTY_CUT) + 1) / 2;
-      cut_end = cut_begin + (DIFFICULTY_WINDOW - 2 * DIFFICULTY_CUT);
-    }
-    assert(/*cut_begin >= 0 &&*/ cut_begin + 2 <= cut_end && cut_end <= length);
-    uint64_t time_span = timestamps[cut_end - 1] - timestamps[cut_begin];
-    if (time_span == 0) {
-      time_span = 1;
-    }
-    difficulty_type total_work = cumulative_difficulties[cut_end - 1] - cumulative_difficulties[cut_begin];
-    assert(total_work > 0);
-    boost::multiprecision::uint256_t res =  (boost::multiprecision::uint256_t(total_work) * target_seconds + time_span - 1) / time_span;
-    if(res > max128bit)
-      return 0; // to behave like previous implementation, may be better return max128bit?
+    if (res < 1) res = 1;
+    if (res > max128bit)
+      return 0;
     return res.convert_to<difficulty_type>();
   }
 
