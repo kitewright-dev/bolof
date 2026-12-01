@@ -1,0 +1,69 @@
+name: bolof-arm64-build
+# Native aarch64 build (generic armv8-a so it runs on any phone) + the same smoke test as x86_64,
+# then published as a rolling pre-release "arm64-latest" so a phone can just wget it.
+on:
+  push:
+    paths-ignore: ['**.md', 'termux/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake pkg-config ccache libboost-all-dev libssl-dev libzmq3-dev \
+            libunbound-dev libsodium-dev libunwind8-dev liblzma-dev libreadline-dev libexpat1-dev libpgm-dev \
+            libhidapi-dev libusb-1.0-0-dev libudev-dev python3
+      - uses: actions/cache@v4
+        with:
+          path: ~/.ccache
+          key: ccache-arm64-${{ github.sha }}
+          restore-keys: ccache-arm64-
+      - name: Build daemon + wallets (generic armv8-a)
+        run: |
+          export CCACHE_DIR=~/.ccache
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF -DBUILD_GUI_DEPS=OFF \
+            -DUSE_DEVICE_TREZOR=OFF -DARCH=armv8-a -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache 2>&1 | tee /tmp/build.log
+          cmake --build build -j$(nproc) --target daemon simplewallet wallet_rpc_server 2>&1 | tee -a /tmp/build.log
+          ls -la build/bin
+          file build/bin/monerod | tee -a /tmp/build.log
+      - name: Smoke test (real RandomX mining on testnet, on aarch64)
+        run: python3 ci/smoke_test.py build/bin 2>&1 | tee /tmp/smoke.log
+      - name: Package (bundle the shared libs so it runs inside Termux proot Ubuntu 24.04)
+        run: |
+          mkdir -p dist/bolof && cd dist/bolof
+          cp ../../build/bin/monerod bolofd
+          cp ../../build/bin/monero-wallet-cli bolof-wallet-cli
+          cp ../../build/bin/monero-wallet-rpc bolof-wallet-rpc
+          cd .. && tar czf bolof-linux-aarch64.tar.gz bolof
+          sha256sum bolof-linux-aarch64.tar.gz | tee bolof-linux-aarch64.tar.gz.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bolof-linux-aarch64
+          path: dist/bolof-linux-aarch64.tar.gz*
+      - name: Publish rolling pre-release arm64-latest
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete arm64-latest --cleanup-tag -y || true
+          gh release create arm64-latest dist/bolof-linux-aarch64.tar.gz dist/bolof-linux-aarch64.tar.gz.sha256 \
+            --prerelease --target ${{ github.sha }} --title "Bolof aarch64 dev build (${GITHUB_SHA::7})" \
+            --notes "Testnet/dev build for ARM64 (runs in Termux via proot-distro Ubuntu 24.04). Built and smoke-tested by CI at ${{ github.sha }}. NOT a mainnet launch build."
+      - name: Publish logs to branch ci-logs-arm64
+        if: always()
+        run: |
+          mkdir -p /tmp/pub && cd /tmp/pub
+          { echo "run ${{ github.run_id }} commit ${{ github.sha }}"; grep -nE "error|Error|CMake Error|fatal" /tmp/build.log | head -60; tail -150 /tmp/build.log; } > build-tail.log 2>&1 || true
+          { echo "== smoke.log"; tail -120 /tmp/smoke.log; } > smoke-tail.log 2>&1 || true
+          git init -q . && git checkout -q -b ci-logs-arm64
+          git config user.name ci && git config user.email ci@users.noreply.github.com
+          git add -A && git commit -q -m "arm64 logs for run ${{ github.run_id }}"
+          git push -q -f https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git ci-logs-arm64
