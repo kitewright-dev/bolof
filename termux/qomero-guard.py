@@ -10,6 +10,7 @@ ap.add_argument("--max-temp", type=float, default=40.0, help="pause mining above
 ap.add_argument("--resume-temp", type=float, default=36.0)
 ap.add_argument("--min-battery", type=int, default=30, help="pause below this %% when not charging")
 ap.add_argument("--rpc-port", type=int, default=32561)
+ap.add_argument("--offline", action="store_true", help="solo test: no p2p. A node with no peers never counts as synchronized, so start_mining answers BUSY without this")
 a = ap.parse_args()
 
 def battery():
@@ -23,7 +24,7 @@ def rpc(path, payload=None):
                                  {"Content-Type": "application/json"})
     return json.load(urllib.request.urlopen(req, timeout=15))
 
-d = subprocess.Popen(["qomerod", "--testnet", "--non-interactive", "--rpc-bind-port", str(a.rpc_port), "--log-level", "0"])
+d = subprocess.Popen(["qomerod", "--testnet", "--non-interactive", "--rpc-bind-port", str(a.rpc_port), "--log-level", "0"] + (["--offline"] if a.offline else []))
 mining = False
 try:
     while d.poll() is None:
