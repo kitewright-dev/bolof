@@ -1,7 +1,7 @@
 #!/data/data/com.termux/files/usr/bin/bash
 # One-shot setup of a Qomero dev node on an Android phone (Termux). Safe to re-run.
 set -e
-REPO=kitewright-dev/bolof
+REPO=kitewright-dev/qomero
 pkg update -y && pkg install -y proot-distro python curl termux-api
 proot-distro list | grep -q "ubuntu.*installed" || proot-distro install ubuntu
 proot-distro login ubuntu -- bash -c "apt-get update -qq && apt-get install -y -qq curl ca-certificates \

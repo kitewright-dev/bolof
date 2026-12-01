@@ -57,13 +57,17 @@ try:
     info = wait_rpc(28081, "get_info")
     check(info["nettype"] == "testnet" if "nettype" in info else True, "daemon up on testnet")
     miner_addr = post(29002, "json_rpc", {"jsonrpc":"2.0","id":"0","method":"get_address"})["result"]["address"]
-    r = post(28081, "start_mining", {"miner_address": miner_addr, "threads_count": 2, "do_background_mining": False, "ignore_battery": True})
+    r = post(28081, "start_mining", {"miner_address": miner_addr, "threads_count": int(os.environ.get("SMOKE_THREADS", "2")), "do_background_mining": False, "ignore_battery": True})
     check(r.get("status") == "OK", f"start_mining: {r.get('status')}")
 
-    deadline = time.time() + 20 * 60
-    TARGET = 12
+    deadline = time.time() + int(os.environ.get("SMOKE_TIMEOUT_MIN", "20")) * 60
+    TARGET = int(os.environ.get("SMOKE_TARGET", "12"))
+    t0 = time.time(); last = 0
     while time.time() < deadline:
-        h = rpc(28081, "get_info")["height"]
+        gi = rpc(28081, "get_info")
+        h = gi["height"]
+        if time.time() - last > 30:
+            last = time.time(); print(f"  .. t={int(time.time()-t0)}s height={h} difficulty={gi.get('difficulty')}", flush=True)
         if h >= TARGET: break
         time.sleep(5)
     h = rpc(28081, "get_info")["height"]

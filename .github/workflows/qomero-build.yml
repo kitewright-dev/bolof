@@ -4,6 +4,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+defaults:
+  run:
+    shell: bash
 jobs:
   build:
     runs-on: ubuntu-22.04

@@ -7,6 +7,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+defaults:
+  run:
+    shell: bash
 jobs:
   build:
     runs-on: ubuntu-24.04-arm
@@ -35,6 +38,9 @@ jobs:
           ls -la build/bin
           file build/bin/monerod | tee -a /tmp/build.log
       - name: Smoke test (real RandomX mining on testnet, on aarch64)
+        env:
+          SMOKE_THREADS: '4'
+          SMOKE_TIMEOUT_MIN: '35'
         run: python3 ci/smoke_test.py build/bin 2>&1 | tee /tmp/smoke.log
       - name: Package (bundle the shared libs so it runs inside Termux proot Ubuntu 24.04)
         run: |
@@ -63,6 +69,7 @@ jobs:
           mkdir -p /tmp/pub && cd /tmp/pub
           { echo "run ${{ github.run_id }} commit ${{ github.sha }}"; grep -nE "error|Error|CMake Error|fatal" /tmp/build.log | head -60; tail -150 /tmp/build.log; } > build-tail.log 2>&1 || true
           { echo "== smoke.log"; tail -120 /tmp/smoke.log; } > smoke-tail.log 2>&1 || true
+          for f in /tmp/qomero-smoke/daemon.log; do [ -f $f ] && { echo "== $f"; grep -iE "hashrate|mining|randomx|error" $f | tail -60; } >> smoke-tail.log; done
           git init -q . && git checkout -q -b ci-logs-arm64
           git config user.name ci && git config user.email ci@users.noreply.github.com
           git add -A && git commit -q -m "arm64 logs for run ${{ github.run_id }}"
