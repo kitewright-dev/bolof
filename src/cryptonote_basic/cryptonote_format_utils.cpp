@@ -1125,18 +1125,12 @@ namespace cryptonote
   //---------------------------------------------------------------
   void set_default_decimal_point(unsigned int decimal_point)
   {
-    switch (decimal_point)
-    {
-      case 12:
-      case 9:
-      case 6:
-      case 3:
-      case 0:
-        default_decimal_point = decimal_point;
-        break;
-      default:
-        ASSERT_MES_AND_THROW("Invalid decimal point specification: " << decimal_point);
-    }
+    // qomero: units are relative to CRYPTONOTE_DISPLAY_DECIMAL_POINT (11), not a hardcoded 12
+    const unsigned int D = CRYPTONOTE_DISPLAY_DECIMAL_POINT;
+    if (decimal_point == D || decimal_point == D - 3 || decimal_point == D - 6 || decimal_point == D - 9 || decimal_point == 0)
+      default_decimal_point = decimal_point;
+    else
+      ASSERT_MES_AND_THROW("Invalid decimal point specification: " << decimal_point);
   }
   //---------------------------------------------------------------
   unsigned int get_default_decimal_point()
@@ -1148,21 +1142,14 @@ namespace cryptonote
   {
     if (decimal_point == (unsigned int)-1)
       decimal_point = default_decimal_point;
-    switch (decimal_point)
-    {
-      case 12:
-        return "monero";
-      case 9:
-        return "millinero";
-      case 6:
-        return "micronero";
-      case 3:
-        return "nanonero";
-      case 0:
-        return "piconero";
-      default:
-        ASSERT_MES_AND_THROW("Invalid decimal point specification: " << decimal_point);
-    }
+    // qomero: relative to CRYPTONOTE_DISPLAY_DECIMAL_POINT (11)
+    const unsigned int D = CRYPTONOTE_DISPLAY_DECIMAL_POINT;
+    if (decimal_point == D)     return "monero";
+    if (decimal_point == D - 3) return "millinero";
+    if (decimal_point == D - 6) return "micronero";
+    if (decimal_point == D - 9) return "nanonero";
+    if (decimal_point == 0)     return "piconero";
+    ASSERT_MES_AND_THROW("Invalid decimal point specification: " << decimal_point);
   }
   //---------------------------------------------------------------
   static void insert_money_decimal_point(std::string &s, unsigned int decimal_point)
