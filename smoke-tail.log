@@ -1,0 +1,168 @@
+== smoke.log
+  ok   mainnet address starts with 'Qo': Qo1xe3WHTRtE...
+  ok   testnet address starts with 'co': co7jCvg3Uhu3...
+  ok   stagenet address starts with 'do': doKUEqcBjSUh...
+  ok   daemon up on testnet
+  ok   start_mining: OK
+  .. t=0s height=1 difficulty=1000
+  .. t=30s height=6 difficulty=1000
+  .. t=60s height=8 difficulty=36355
+  .. t=90s height=8 difficulty=36355
+  .. t=120s height=8 difficulty=36355
+  .. t=150s height=8 difficulty=36355
+  .. t=180s height=10 difficulty=22814
+  .. t=210s height=12 difficulty=32221
+  ok   mined real blocks with Qomero RandomX: height=12
+  ok   genesis is hard-fork v1
+  ok   genesis reward 1430511474609 == supply>>21 (1430511474609); output key is unspendable by construction
+  ok   block 1 already runs hard-fork v16 (RandomX)
+  ok   block 1 reward 1430510792488 follows emission curve
+  ok   start difficulty is the fixed value (1000, 1000)
+  ok   block target is 60 s
+ALL SMOKE CHECKS PASSED
+== /tmp/qomero-smoke/daemon.log
+2026-12-02 00:17:14.189	I HTTP [127.0.0.1] POST /json_rpc
+2026-12-02 00:17:14.189	I [127.0.0.1:60838 INC] Calling RPC method get_info
+2026-12-02 00:17:19.194	I HTTP [127.0.0.1] POST /json_rpc
+2026-12-02 00:17:19.194	I [127.0.0.1:60840 INC] Calling RPC method get_info
+2026-12-02 00:17:24.197	I HTTP [127.0.0.1] POST /json_rpc
+2026-12-02 00:17:24.197	I [127.0.0.1:59024 INC] Calling RPC method get_info
+2026-12-02 00:17:27.160	I Found block <3039cd0f0020f6d6e1423a4a2717af17a29b5eae62c9f7b1c3dad6aa728db8c1> at height 8 for difficulty: 36355
+2026-12-02 00:17:27.163	I +++++ BLOCK SUCCESSFULLY ADDED
+2026-12-02 00:17:27.163	I id:	<3039cd0f0020f6d6e1423a4a2717af17a29b5eae62c9f7b1c3dad6aa728db8c1>
+2026-12-02 00:17:27.164	I PoW:	<0b019e92638c2e564c586582f9fe665a8d4d19c99101097a26b336eabb990000>
+2026-12-02 00:17:27.164	I HEIGHT 8, difficulty:	36355
+2026-12-02 00:17:27.164	I block reward: 14.30506017650(14.30506017650 + 0.00000000000), coinbase_weight: 81, cumulative weight: 81, 3(0/3)ms
+2026-12-02 00:17:29.201	I HTTP [127.0.0.1] POST /json_rpc
+2026-12-02 00:17:29.201	I [127.0.0.1:59034 INC] Calling RPC method get_info
+2026-12-02 00:17:34.207	I HTTP [127.0.0.1] POST /json_rpc
+2026-12-02 00:17:34.207	I [127.0.0.1:35100 INC] Calling RPC method get_info
+2026-12-02 00:17:39.214	I HTTP [127.0.0.1] POST /json_rpc
+2026-12-02 00:17:39.214	I [127.0.0.1:35110 INC] Calling RPC method get_info
+2026-12-02 00:17:44.217	I HTTP [127.0.0.1] POST /json_rpc
+2026-12-02 00:17:44.217	I [127.0.0.1:47882 INC] Calling RPC method get_info
+2026-12-02 00:17:44.328	I Found block <b62e8a15f22119c8de3541377013c80cab57f7eaf13ea10aeef690993c937722> at height 9 for difficulty: 24357
+2026-12-02 00:17:44.331	I +++++ BLOCK SUCCESSFULLY ADDED
+2026-12-02 00:17:44.331	I id:	<b62e8a15f22119c8de3541377013c80cab57f7eaf13ea10aeef690993c937722>
+2026-12-02 00:17:44.331	I PoW:	<22db67b234459fb4d5c7a85234df0c14473e0a73a406826e863227f94e880000>
+2026-12-02 00:17:44.331	I HEIGHT 9, difficulty:	24357
+2026-12-02 00:17:44.332	I block reward: 14.30505335531(14.30505335531 + 0.00000000000), coinbase_weight: 81, cumulative weight: 81, 3(0/3)ms
+2026-12-02 00:17:49.224	I HTTP [127.0.0.1] POST /json_rpc
+2026-12-02 00:17:49.224	I [127.0.0.1:47896 INC] Calling RPC method get_info
+2026-12-02 00:17:54.230	I HTTP [127.0.0.1] POST /json_rpc
+2026-12-02 00:17:54.230	I [127.0.0.1:44564 INC] Calling RPC method get_info
+2026-12-02 00:17:55.292	I Found block <6cacb50400a24a0926baa04148cda464ed9608e55d08cb11505c2c91ee6369fe> at height 10 for difficulty: 22814
+2026-12-02 00:17:55.295	I +++++ BLOCK SUCCESSFULLY ADDED
+2026-12-02 00:17:55.295	I id:	<6cacb50400a24a0926baa04148cda464ed9608e55d08cb11505c2c91ee6369fe>
+2026-12-02 00:17:55.296	I PoW:	<5e435555f29bec37b801c12f0aa3c4631e0b7b16165f41a43d53c4672c220000>
+2026-12-02 00:17:55.296	I HEIGHT 10, difficulty:	22814
+2026-12-02 00:17:55.296	I block reward: 14.30504653413(14.30504653413 + 0.00000000000), coinbase_weight: 81, cumulative weight: 81, 3(0/3)ms
+2026-12-02 00:17:59.234	I HTTP [127.0.0.1] POST /json_rpc
+2026-12-02 00:17:59.234	I [127.0.0.1:44580 INC] Calling RPC method get_info
+2026-12-02 00:18:04.240	I HTTP [127.0.0.1] POST /json_rpc
+2026-12-02 00:18:04.240	I [127.0.0.1:54496 INC] Calling RPC method get_info
+2026-12-02 00:18:09.243	I HTTP [127.0.0.1] POST /json_rpc
+2026-12-02 00:18:09.243	I [127.0.0.1:54508 INC] Calling RPC method get_info
+2026-12-02 00:18:14.249	I HTTP [127.0.0.1] POST /json_rpc
+2026-12-02 00:18:14.249	I [127.0.0.1:34042 INC] Calling RPC method get_info
+2026-12-02 00:18:19.254	I HTTP [127.0.0.1] POST /json_rpc
+2026-12-02 00:18:19.254	I [127.0.0.1:34044 INC] Calling RPC method get_info
+2026-12-02 00:18:23.235	I Found block <2bf025c1062c4d2b6fcd5d8d511bf0226d53a662e6e3f6366727c4f07e61aeda> at height 11 for difficulty: 28325
+2026-12-02 00:18:23.238	I +++++ BLOCK SUCCESSFULLY ADDED
+2026-12-02 00:18:23.238	I id:	<2bf025c1062c4d2b6fcd5d8d511bf0226d53a662e6e3f6366727c4f07e61aeda>
+2026-12-02 00:18:23.238	I PoW:	<bd1624188d54bc15efe3190a8a88431e8c2825a8ca16ec0574c20a5f9b050000>
+2026-12-02 00:18:23.238	I HEIGHT 11, difficulty:	28325
+2026-12-02 00:18:23.238	I block reward: 14.30503971295(14.30503971295 + 0.00000000000), coinbase_weight: 81, cumulative weight: 81, 3(0/3)ms
+2026-12-02 00:18:24.260	I HTTP [127.0.0.1] POST /json_rpc
+2026-12-02 00:18:24.260	I [127.0.0.1:36120 INC] Calling RPC method get_info
+2026-12-02 00:18:24.261	I HTTP [127.0.0.1] POST /json_rpc
+2026-12-02 00:18:24.261	I [127.0.0.1:36136 INC] Calling RPC method get_info
+2026-12-02 00:18:24.262	I HTTP [127.0.0.1] POST /stop_mining
+2026-12-02 00:18:24.262	I [127.0.0.1:36152 INC] calling /stop_mining
+2026-12-02 00:18:24.263	I Miner thread stopped [1]
+2026-12-02 00:18:24.265	I Miner thread stopped [0]
+2026-12-02 00:18:24.362	I Mining has been stopped, 2 finished
+2026-12-02 00:18:24.363	I HTTP [127.0.0.1] POST /json_rpc
+2026-12-02 00:18:24.364	I [127.0.0.1:36164 INC] Calling RPC method get_block_header_by_height
+2026-12-02 00:18:24.364	I HTTP [127.0.0.1] POST /json_rpc
+2026-12-02 00:18:24.364	I [127.0.0.1:36176 INC] Calling RPC method get_block_header_by_height
+2026-12-02 00:18:24.365	I HTTP [127.0.0.1] POST /json_rpc
+2026-12-02 00:18:24.365	I [127.0.0.1:36190 INC] Calling RPC method get_block_header_by_height
+2026-12-02 00:18:24.365	I HTTP [127.0.0.1] POST /json_rpc
+2026-12-02 00:18:24.365	I [127.0.0.1:36196 INC] Calling RPC method get_info
+2026-12-02 00:18:24.390	I net_service loop stopped.
+2026-12-02 00:18:24.390	I p2p net loop stopped
+2026-12-02 00:18:24.390	I Stopping core RPC server...
+2026-12-02 00:18:24.390	I Node stopped.
+2026-12-02 00:18:24.390	I Deinitializing core RPC server...
+2026-12-02 00:18:24.390	I Deinitializing p2p...
+2026-12-02 00:18:24.390	I Killing the net_node
+2026-12-02 00:18:24.951	I Joined extra background net_node threads
+2026-12-02 00:18:24.951	I Deinitializing core...
+2026-12-02 00:18:24.952	I Stopping cryptonote protocol...
+2026-12-02 00:18:24.952	I Cryptonote protocol stopped successfully
+== /tmp/qomero-smoke/wallet-testnet.log
+This is the RPC monero wallet. It needs to connect to a monero
+daemon to work correctly.
+
+Monero 'Fluorine Fermi' (v0.18.4.4-3bbfd3679)
+2026-12-02 00:14:38.104	I Setting log level = 1
+2026-12-02 00:14:38.104	I Logging to: build/bin/monero-wallet-rpc.log
+Logging to build/bin/monero-wallet-rpc.log
+2026-12-02 00:14:38.106	I Set server type to: 1 from name: RPC, prefix_name = RPC
+2026-12-02 00:14:38.106	I Binding on 127.0.0.1 (IPv4):29002
+2026-12-02 00:14:38.106	I Generating SSL certificate
+2026-12-02 00:14:39.043	W Starting wallet RPC server
+2026-12-02 00:14:39.044	I Run net_service loop( 1 threads)...
+2026-12-02 00:14:39.999	I HTTP [127.0.0.1] POST /json_rpc
+2026-12-02 00:14:39.999	I [127.0.0.1:44378 INC] Calling RPC method get_version
+2026-12-02 00:14:40.000	I HTTP [127.0.0.1] POST /json_rpc
+2026-12-02 00:14:40.000	I [127.0.0.1:44384 INC] Calling RPC method create_wallet
+2026-12-02 00:14:40.005	I Español word 'asa' is shorter than its prefix length, 4
+2026-12-02 00:14:40.005	I Español word 'ave' is shorter than its prefix length, 4
+2026-12-02 00:14:40.005	I Español word 'boa' is shorter than its prefix length, 4
+2026-12-02 00:14:40.005	I Español word 'cal' is shorter than its prefix length, 4
+2026-12-02 00:14:40.005	I Español word 'dar' is shorter than its prefix length, 4
+2026-12-02 00:14:40.006	I Español word 'don' is shorter than its prefix length, 4
+2026-12-02 00:14:40.006	I Español word 'dos' is shorter than its prefix length, 4
+2026-12-02 00:14:40.006	I Español word 'eco' is shorter than its prefix length, 4
+2026-12-02 00:14:40.006	I Español word 'eje' is shorter than its prefix length, 4
+2026-12-02 00:14:40.006	I Español word 'fax' is shorter than its prefix length, 4
+2026-12-02 00:14:40.006	I Español word 'feo' is shorter than its prefix length, 4
+2026-12-02 00:14:40.006	I Español word 'fin' is shorter than its prefix length, 4
+2026-12-02 00:14:40.006	I Español word 'gen' is shorter than its prefix length, 4
+2026-12-02 00:14:40.006	I Español word 'gol' is shorter than its prefix length, 4
+2026-12-02 00:14:40.006	I Español word 'haz' is shorter than its prefix length, 4
+2026-12-02 00:14:40.006	I Español word 'ira' is shorter than its prefix length, 4
+2026-12-02 00:14:40.006	I Español word 'luz' is shorter than its prefix length, 4
+2026-12-02 00:14:40.006	I Español word 'mar' is shorter than its prefix length, 4
+2026-12-02 00:14:40.007	I Español word 'mes' is shorter than its prefix length, 4
+2026-12-02 00:14:40.007	I Español word 'mil' is shorter than its prefix length, 4
+2026-12-02 00:14:40.007	I Español word 'oca' is shorter than its prefix length, 4
+2026-12-02 00:14:40.007	I Español word 'ojo' is shorter than its prefix length, 4
+2026-12-02 00:14:40.007	I Español word 'ola' is shorter than its prefix length, 4
+2026-12-02 00:14:40.007	I Español word 'oro' is shorter than its prefix length, 4
+2026-12-02 00:14:40.007	I Español word 'oso' is shorter than its prefix length, 4
+2026-12-02 00:14:40.007	I Español word 'pan' is shorter than its prefix length, 4
+2026-12-02 00:14:40.007	I Español word 'pez' is shorter than its prefix length, 4
+2026-12-02 00:14:40.007	I Español word 'pie' is shorter than its prefix length, 4
+2026-12-02 00:14:40.007	I Español word 'red' is shorter than its prefix length, 4
+2026-12-02 00:14:40.007	I Español word 'res' is shorter than its prefix length, 4
+2026-12-02 00:14:40.007	I Español word 'rey' is shorter than its prefix length, 4
+2026-12-02 00:14:40.028	I [PARSE URI] regex not matched for uri: ^(([^:]*?)://)?(\[(.*)\](:(\d+))?)(.*)?
+2026-12-02 00:14:40.028	I Daemon is local, assuming trusted
+2026-12-02 00:14:40.028	I setting daemon to http://localhost:32561
+2026-12-02 00:14:40.028	I [PARSE URI] regex not matched for uri: ^(([^:]*?)://)?(\[(.*)\](:(\d+))?)(.*)?
+2026-12-02 00:14:40.029	I Generating SSL certificate
+2026-12-02 00:14:41.649	I ringdb path set to /home/runner/.shared-ringdb/testnet
+2026-12-02 00:14:41.672	I [PARSE URI] regex not matched for uri: ^(([^:]*?)://)?(\[(.*)\](:(\d+))?)(.*)?
+2026-12-02 00:14:41.672	I Generating SSL certificate
+2026-12-02 00:14:44.337	I caching ringdb key
+2026-12-02 00:14:44.775	I HTTP [127.0.0.1] POST /json_rpc
+2026-12-02 00:14:44.775	I [127.0.0.1:44400 INC] Calling RPC method get_address
+2026-12-02 00:14:54.038	I HTTP [127.0.0.1] POST /json_rpc
+2026-12-02 00:14:54.038	I [127.0.0.1:45138 INC] Calling RPC method get_address
+2026-12-02 00:18:24.366	I net_service loop stopped.
+2026-12-02 00:18:24.366	W Stopped wallet RPC server
+2026-12-02 00:18:24.366	W Saving wallet...
+2026-12-02 00:18:24.371	W Successfully saved
