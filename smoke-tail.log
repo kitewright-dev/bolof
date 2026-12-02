@@ -1,0 +1,33 @@
+== smoke.log
+  ok   mainnet address starts with 'Qo': Qo3MNzxp6zVE...
+  ok   testnet address starts with 'co': co9D7Caa1FmV...
+  ok   stagenet address starts with 'do': doKqyQzmnFJ5...
+  ok   daemon up on testnet
+  ok   start_mining: OK
+  .. t=0s height=1 difficulty=1000
+  .. t=30s height=7 difficulty=59400
+  .. t=60s height=7 difficulty=59400
+  .. t=90s height=9 difficulty=66373
+  .. t=120s height=10 difficulty=78474
+  .. t=150s height=10 difficulty=78474
+  .. t=180s height=10 difficulty=78474
+  .. t=210s height=11 difficulty=54952
+  ok   mined real blocks with Qomero RandomX: height=12
+  ok   genesis is hard-fork v1
+  ok   genesis reward 1430511474609 == supply>>21 (1430511474609); output key is unspendable by construction
+  ok   block 1 already runs hard-fork v16 (RandomX)
+  ok   block 1 reward 1430510792488 follows emission curve
+  ok   start difficulty is the fixed value (1000, 1000)
+  ok   block target is 60 s
+ALL SMOKE CHECKS PASSED
+== /tmp/qomero-smoke/daemon.log
+2026-12-02 00:05:41.509	I RandomX new main seed hash is a141c2c7f567faffcdf5cc1993e858c3f758415581fdbb389650367e7992bbf6
+2026-12-02 00:05:41.509	I RandomX dataset is not enabled by default. Use MONERO_RANDOMX_FULL_MEM environment variable to enable it.
+2026-12-02 00:05:42.094	I RandomX main cache initialized
+2026-12-02 00:05:43.419	I HTTP [127.0.0.1] POST /start_mining
+2026-12-02 00:05:43.419	I [127.0.0.1:58898 INC] calling /start_mining
+2026-12-02 00:05:43.420	I Mining has started with 4 threads, good luck!
+2026-12-02 00:06:04.128	I RandomX dataset initialized
+2026-12-02 00:09:28.571	I HTTP [127.0.0.1] POST /stop_mining
+2026-12-02 00:09:28.571	I [127.0.0.1:34302 INC] calling /stop_mining
+2026-12-02 00:09:28.671	I Mining has been stopped, 4 finished
